@@ -13,7 +13,6 @@ import java.io.FileNotFoundException;
 import model.Amount;
 import model.Employee;
 import model.Product;
-import main.Shop;
 
 import java.util.ArrayList;
 

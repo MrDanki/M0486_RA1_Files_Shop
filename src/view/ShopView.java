@@ -13,7 +13,6 @@ import utils.Constants;
 
 import javax.swing.JLabel;
 import javax.swing.JButton;
-import javax.swing.JDialog;
 
 import java.awt.Font;
 import javax.swing.SwingConstants;
