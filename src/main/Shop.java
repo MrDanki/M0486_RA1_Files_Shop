@@ -1,6 +1,6 @@
 package main;
 
-import dao.DaoImpFile;
+import dao.DaoImplJDBC;
 
 import model.Product;
 import model.Sale;
@@ -16,12 +16,15 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import javax.swing.JOptionPane;
+
 public class Shop {
 	private Amount cash = new Amount(100.00);
 	private ArrayList<Product> inventory;
 	private int numberProducts;
 	private ArrayList<Sale> sales;
 	private int numberSales;
+	private DaoImplJDBC dao = new DaoImplJDBC();
 
 	final static double TAX_RATE = 1.04;
 
@@ -177,13 +180,14 @@ public class Shop {
 		//addProduct(new Product("Pera", new Amount(20.00), true, 20));
 		//addProduct(new Product("Hamburguesa", new Amount(30.00), true, 30));
 		//addProduct(new Product("Fresa", new Amount(5.00), true, 20));
-		// now read from file
+		// now read from table inventory
 		this.readInventory();
 	}
 
 	private void readInventory() throws IOException {
-		DaoImpFile dao = new DaoImpFile();
+		dao.connect();
 		inventory = dao.getInventory();
+		dao.disconnect();
 	}
 
 	private void showCash() {
@@ -342,6 +346,19 @@ public class Shop {
 		
 	}
 
+	public boolean writeInventory() {
+		dao.connect();
+		try {
+			return dao.writeInventory(this.getInventory());
+		} catch (Exception e) {
+			e.printStackTrace();
+			return false;
+		} finally {
+			dao.disconnect();
+		}
+	}
+
+
 	private void writeSales() {
 		// define file name based on date
 		LocalDate myObj = LocalDate.now();
@@ -409,6 +426,26 @@ public class Shop {
 		}
 		inventory.add(product);
 		numberProducts++;
+		
+		// insert product in table inventory
+		dao.connect();
+		dao.addProduct(product);
+		dao.disconnect();
+	}
+
+	public void updateProduct(Product product) {
+		// update product in table inventory
+		dao.connect();
+		dao.updateProduct(product);
+		dao.disconnect();
+	}
+
+	public void deleteProduct(Product product) {
+		// delete product from inventory and from table inventory
+		inventory.remove(product);
+		dao.connect();
+		dao.deleteProduct(product.getId());
+		dao.disconnect();
 	}
 
 	public boolean isInventoryFull() {

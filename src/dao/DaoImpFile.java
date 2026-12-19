@@ -106,4 +106,19 @@ public class DaoImpFile implements Dao {
 		catch (FileNotFoundException e){return false;} 
 		catch (IOException e){return false;}
 	}
+
+    @Override
+    public void addProduct(Product product) {
+        // not implemented
+    }
+
+    @Override
+    public void updateProduct(Product product) {
+        // not implemented
+    }
+
+    @Override
+    public void deleteProduct(int productId) {
+        // not implemented
+    }
 }

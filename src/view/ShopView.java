@@ -94,32 +94,6 @@ public class ShopView extends JFrame implements ActionListener, KeyListener{
 		contentPane.add(btnExportInventory);
 		// listen button
 		btnExportInventory.addActionListener(this);
-		btnExportInventory.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e){
-				DaoImpFile dao = new DaoImpFile();
-				try {
-					if(dao.writeInventory(shop.getInventory())){
-						JOptionPane.showMessageDialog(
-							null,
-							"Inventario exportado correctamente",
-							"Informacion",
-							JOptionPane.INFORMATION_MESSAGE
-						);
-					}
-					else{
-						JOptionPane.showMessageDialog(
-							null,
-							"Error exportando el inventario",
-							"Error",
-							JOptionPane.ERROR_MESSAGE
-						);
-					}
-				} catch (IOException e1) {
-					// TODO Auto-generated catch block
-					e1.printStackTrace();
-				}
-			}
-		});
 
 		// option count cash
 		btnShowCash = new JButton("1. Contar caja");
@@ -164,11 +138,7 @@ public class ShopView extends JFrame implements ActionListener, KeyListener{
 		btnShowInventory.setBounds(99, 290, 236, 40);
 		contentPane.add(btnShowInventory);
 		// listen button
-		btnShowInventory.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				printInventory();
-			}
-		});
+		btnShowInventory.addActionListener(this);
 	}
 
 	@Override
@@ -221,6 +191,18 @@ public class ShopView extends JFrame implements ActionListener, KeyListener{
 		}
 		if (e.getSource() == btnRemoveProduct) {
 			this.openProductView(Constants.OPTION_REMOVE_PRODUCT);				
+		}
+		if (e.getSource() == btnShowInventory) {
+			shop.showInventory();				
+		}
+		if (e.getSource() == btnExportInventory){
+			if (shop.writeInventory()) {
+				JOptionPane.showMessageDialog(null, "Inventario exportado", "Information",
+						JOptionPane.INFORMATION_MESSAGE);
+			} else {
+				JOptionPane.showMessageDialog(null, "Error al exportar el inventario", "Error",
+						JOptionPane.ERROR_MESSAGE);
+			}
 		}
 		
 	}
